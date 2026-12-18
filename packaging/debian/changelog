@@ -1,8 +1,8 @@
 vlc (3.0.23-7) unstable; urgency=medium
 
   * Rebuilt for VitruvianOS 0.7: installs on any 0.7 build.
-  * Without the libcaca video output, which made V\OS ask for the X Window
-    System at every launch.
+  * Without PulseAudio output: V\OS has none (ALSA goes to PipeWire), and
+    looking for it made V\OS ask for the X Window System at every launch.
 
  -- idumych <idumych@gmail.com>  Fri, 18 Dec 2026 21:45:17 +0000
 
