@@ -34,11 +34,12 @@ done
 rm -rf "$BUILD"
 # The SDK's libraries only link: libroot needs VitruvianOS's Nexus device to
 # load ("Can't open Nexus IPC"), so nothing linked to them runs here. The
-# plugin cache is made by postinst on VitruvianOS.
+# plugin cache is made by postinst on VitruvianOS. --disable-caca: its output
+# links libX11, and V\OS 0.7 alerts "needs the X Window System" at every launch.
 VLC_SKIP_CACHE_GEN=1 \
 HAIKU_API_CFLAGS="$(pkg-config --cflags vos) -fPIC" \
 HAIKU_API_LIBS="$(pkg-config --libs vos)" \
-	sh packaging/build-vlc.sh "$PREFIX" "$PKG" HAIKU_GL_LIBS=-lopengl
+	sh packaging/build-vlc.sh "$PREFIX" "$PKG" HAIKU_GL_LIBS=-lopengl --disable-caca
 find "$PKG$PREFIX" -name '*.la' -delete
 rm -rf "$PKG$PREFIX/include" "$PKG$PREFIX/lib/pkgconfig" \
 	"$PKG$PREFIX/share/applications" "$PKG$PREFIX/share/icons" \
