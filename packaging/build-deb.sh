@@ -14,7 +14,10 @@ ROOT=$(pwd)
 . ./haiku-app.env
 
 ARCH=$(dpkg --print-architecture)
-VOS_DEPENDS="vos (>= 0.6.2), vos (<< 0.7~)"
+# Any V\OS 0.7 build: the release's own version, never the nightly the SDK happened to
+# take (make-sdk.sh). The BeAPI is C++ and V\OS is pre-1.0, so class layouts may change
+# in 0.8: require a rebuild then.
+VOS_DEPENDS="vos (>= 0.7.0), vos (<< 0.8~)"
 PREFIX=/opt/vlc
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-$(git log -1 --format=%ct 2>/dev/null || date +%s)}"
 

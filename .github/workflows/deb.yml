@@ -1,8 +1,8 @@
 name: deb
 
 # The VitruvianOS .debs, amd64 and arm64, each built natively in a Debian trixie container
-# (VitruvianOS 0.6's userland, glibc 2.41) on GitHub's ubuntu-24.04 / ubuntu-24.04-arm
-# runners. The link-time V\OS SDK is built from tools/vos-sdk/ and cached per architecture;
+# (VitruvianOS 0.7's userland, glibc 2.41) on GitHub's ubuntu-24.04 / ubuntu-24.04-arm
+# runners, against the link-time V\OS 0.7 SDK tools/vos-sdk/make-sdk.sh unpacks from V\OS's own packages;
 # VLC's own build dependencies are Debian's (apt-get build-dep vlc).
 # On request only: it never runs on a tag. VitruvianOS isn't one of the regular release
 # platforms, so a tested .deb is attached to a release by hand.
@@ -30,8 +30,8 @@ jobs:
         run: |
           echo "deb-src http://deb.debian.org/debian trixie main" > /etc/apt/sources.list.d/src.list
           apt-get update
-          # The V\OS SDK's build deps (VitruvianOS's ccpp-arm64.yml, minus image tooling and the
-          # kits the link-only patch leaves out), packaging tools, and VLC's own build deps.
+          # Packaging tools, cmake/bison/flex for V\OS's resource tools on arm64
+          # (tools/vos-sdk/make-sdk.sh), and VLC's own build deps.
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             ca-certificates git curl file python3 attr dpkg-dev gh \
             cmake ninja-build build-essential bison flex libfl-dev m4 pkg-config \
@@ -51,24 +51,9 @@ jobs:
           . ./haiku-app.env
           echo "file=${APP_CMD}_${VERSION}-${REVISION}_${{ matrix.arch }}.deb" >> "$GITHUB_OUTPUT"
 
-      # Restored and saved separately, so a failure in a later step keeps it.
-      - name: Restore V\OS SDK
-        id: sdk
-        uses: actions/cache/restore@v4
-        with:
-          path: /opt/vos-sdk
-          key: vos-sdk-0.6.2-${{ matrix.arch }}-${{ hashFiles('tools/vos-sdk/*') }}-debian-trixie
-
-      - name: Build V\OS SDK
-        if: steps.sdk.outputs.cache-hit != 'true'
+      # V\OS 0.7's own packages, whichever 0.7 build its repository has
+      - name: V\OS SDK
         run: sh tools/vos-sdk/make-sdk.sh /opt/vos-sdk
-
-      - name: Save V\OS SDK
-        if: steps.sdk.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: /opt/vos-sdk
-          key: ${{ steps.sdk.outputs.cache-primary-key }}
 
       - name: Build .deb
         run: |
