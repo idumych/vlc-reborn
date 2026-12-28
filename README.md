@@ -17,6 +17,8 @@ to VLC 3.0.23, with no Qt, on two platforms:
 | Haiku R1/beta6 | `.hpkg` | x86_64 |
 | Linux (any desktop, X11 or Wayland) | AppImage, with [Hokku](https://github.com/idumych/hokku) (the Haiku API as a library) | x86_64, aarch64 |
 
+On Renku OS, VLC Reborn is also in [Spritz Depot](https://spritzdepot.desktoponfire.com/app/io.github.idumych.vlcreborn), which installs it and follows new releases.
+
 ![VLC Reborn on Haiku R1/beta6](docs/screenshots/main.png)
 
 ## What you get
